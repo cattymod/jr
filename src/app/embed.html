@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ScratchJr Embed</title>
+<style>
+    html, body, iframe { width: 100%; height: 100%; margin: 0; border: 0; }
+    body { overflow: hidden; background: #000; }
+    iframe { display: block; }
+    #error { box-sizing: border-box; padding: 24px; color: #fff; font: 16px sans-serif; }
+</style>
+</head>
+<body>
+<script>
+    const projectUrl = new URLSearchParams(window.location.search).get('project_url');
+    if (!projectUrl) {
+        const error = document.createElement('p');
+        error.id = 'error';
+        error.textContent = 'Add a project_url parameter pointing to a ScratchJr .sjr file.';
+        document.body.appendChild(error);
+    } else {
+        const player = document.createElement('iframe');
+        player.title = 'ScratchJr project';
+        player.allow = 'autoplay';
+        player.src = '../app/embed-player.html?embed=1&project_url=' + encodeURIComponent(projectUrl);
+        document.body.appendChild(player);
+    }
+</script>
+</body>
+</html>

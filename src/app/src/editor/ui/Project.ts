@@ -184,6 +184,9 @@ export default class Project {
             ScratchJr.changed = false;
             ScratchJr.storyStarted = false;
             UI.needsScroll();
+            if (ScratchJr.isEmbed && !ScratchJr.inFullscreen) {
+                ScratchJr.enterFullScreen(new Event('embed'));
+            }
             ScratchJr.log('all thumbnails updated', ScratchJr.getTime(), 'sec');
         }
     }

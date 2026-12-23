@@ -3,6 +3,11 @@
 All notable changes to **ScratchJr Reborn**. The repo is developed on
 `master`; releases are tagged `vX.Y.Z` and built by CI.
 
+## [Unreleased]
+
+### Features
+- Added the fullscreen `/embed/` player for read-only ScratchJr projects loaded from a `project_url` pointing to an `.sjr` file.
+
 ## [v2.18.0] - 2026-12-10
 
 **Minor Release: Pre-Reader Crayon / Draw Trail Block, 9 Custom Vector Icons, Grow/Shrink Stroke Scaling, `ontouchcolor` & PNG Export Integration, and Async Icon Load Clobbering Fix.**

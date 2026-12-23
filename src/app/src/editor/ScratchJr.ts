@@ -65,6 +65,7 @@ let dragginLayer = 7000;
 
 let currentProject: string | undefined;
 let editmode: string;
+let embedMode = false;
 
 let isDebugging = false;
 let time: number;
@@ -117,6 +118,10 @@ export default class ScratchJr {
 
     static get inFullscreen () {
         return inFullscreen;
+    }
+
+    static get isEmbed () {
+        return embedMode;
     }
 
 
@@ -214,7 +219,9 @@ export default class ScratchJr {
         Project.loadIcon.src = 'assets/loading.png';
         ScratchJr.log('blocks init', ScratchJr.getTime(), 'sec', BlockSpecs.loadCount);
         currentProject = urlvars.pmd5;
-        editmode = urlvars.mode;
+        embedMode = urlvars.embed == '1';
+        editmode = embedMode ? 'look' : urlvars.mode;
+        document.body.classList.toggle('embed-mode', embedMode);
         libInit();
         Project.init();
         ScratchJr.log('Start ui init', ScratchJr.getTime(), 'sec');
@@ -493,6 +500,9 @@ export default class ScratchJr {
     }
 
     static fullScreen (e: Event) {
+        if (embedMode) {
+            return;
+        }
         if (gn('full')!.className == 'fullscreen') {
             onBackButtonCallback.push(function () {
                 var fakeEvent = document.createEvent('TouchEvent');
@@ -530,6 +540,9 @@ export default class ScratchJr {
     }
 
     static quitFullScreen (e: Event) {
+        if (embedMode) {
+            return;
+        }
         //  time = (new Date()) - 0;
         e.preventDefault();
         e.stopPropagation();

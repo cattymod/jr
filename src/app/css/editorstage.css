@@ -1,5 +1,9 @@
 /* toolbar */
 
+body.embed-mode #full {
+    display: none !important;
+}
+
 .fullscreen#full {
     position: absolute;
     margin: 0px;

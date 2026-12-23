@@ -8,9 +8,87 @@ import Undo from '../editor/ui/Undo';
 import Scripts from '../editor/ui/Scripts';
 import ScriptsPane from '../editor/ui/ScriptsPane';
 import PlatformBridge from '../platform/PlatformBridge';
+import IO from '../platform/IO';
 import Camera from '../painteditor/Camera';
 import Paint from '../painteditor/Paint';
 import Record from '../editor/ui/Record';
+
+const MAX_EMBED_PROJECT_BYTES = 50 * 1024 * 1024;
+
+async function loadEmbeddedProject (projectUrl: string) {
+    const url = new URL(projectUrl, window.location.href);
+    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.username || url.password) {
+        throw new Error('The project URL must use HTTP or HTTPS.');
+    }
+
+    const response = await fetch(url.href, { credentials: 'omit' });
+    if (!response.ok) {
+        throw new Error('The project could not be downloaded (HTTP ' + response.status + ').');
+    }
+
+    const contentLength = Number(response.headers.get('content-length'));
+    if (Number.isFinite(contentLength) && contentLength > MAX_EMBED_PROJECT_BYTES) {
+        throw new Error('This project file is too big to open.');
+    }
+
+    const reader = response.body?.getReader();
+    let buffer: ArrayBuffer;
+    if (reader) {
+        const chunks: Uint8Array[] = [];
+        let totalBytes = 0;
+        while (true) {
+            const result = await reader.read();
+            if (result.done) break;
+            totalBytes += result.value.byteLength;
+            if (totalBytes > MAX_EMBED_PROJECT_BYTES) {
+                await reader.cancel();
+                throw new Error('This project file is too big to open.');
+            }
+            chunks.push(result.value);
+        }
+        const bytes = new Uint8Array(totalBytes);
+        let offset = 0;
+        for (const chunk of chunks) {
+            bytes.set(chunk, offset);
+            offset += chunk.byteLength;
+        }
+        buffer = bytes.buffer;
+    } else {
+        buffer = await response.arrayBuffer();
+        if (buffer.byteLength > MAX_EMBED_PROJECT_BYTES) {
+            throw new Error('This project file is too big to open.');
+        }
+    }
+
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + 0x8000, bytes.length)));
+    }
+    const projectId = await IO.loadProjectFromSjr(btoa(binary));
+    await PlatformBridge.flushDatabase();
+    if (!projectId || Number(projectId) <= 0) {
+        throw new Error('The imported project did not return a valid project ID.');
+    }
+
+    const playerUrl = new URL(window.location.href);
+    playerUrl.searchParams.delete('project_url');
+    playerUrl.searchParams.set('pmd5', String(projectId));
+    playerUrl.searchParams.set('mode', 'look');
+    playerUrl.searchParams.set('embed', '1');
+    window.location.replace(playerUrl.href);
+}
+
+function showEmbedError (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    document.body.replaceChildren();
+    document.body.style.cssText = 'margin:0;padding:24px;background:#111;color:#fff;font:16px sans-serif';
+    const heading = document.createElement('h1');
+    heading.textContent = 'Could not load ScratchJr project';
+    const details = document.createElement('p');
+    details.textContent = message;
+    document.body.append(heading, details);
+}
 
 /**
  * The one place where the engine meets the UI: engine modules stay free of
@@ -178,6 +256,12 @@ if (window.scratchjr) {
 export function editorMain () { // eslint-disable-line import/prefer-default-export
     PlatformBridge.getsettings(doNext);
     function doNext (str: string) {
+        const params = new URLSearchParams(window.location.search);
+        const projectUrl = params.get('project_url');
+        if (params.get('embed') === '1' && projectUrl) {
+            void loadEmbeddedProject(projectUrl).catch(showEmbedError);
+            return;
+        }
         var list = str.split(',');
         if (list.length > 2) {
             Record.available = (list[2] == 'YES');

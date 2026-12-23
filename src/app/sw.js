@@ -8,6 +8,7 @@ var PRECACHE_URLS = [
   './index.html',
   './home.html',
   './editor.html',
+  './embed-player.html',
   './gettingstarted.html',
   './manifest.webmanifest',
   './dist/app.bundle.js',

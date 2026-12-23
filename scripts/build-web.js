@@ -68,6 +68,7 @@ function main() {
         'index.html',
         'home.html',
         'editor.html',
+        'embed-player.html',
         'gettingstarted.html',
         'settings.json',
         'media.json',
@@ -84,6 +85,11 @@ function main() {
             console.warn(`build-web: missing ${file}`);
         }
     }
+
+    // Expose the fullscreen ScratchJr player at /embed/.
+    const embedDir = path.join(distWebDir, 'embed');
+    fs.mkdirSync(embedDir, { recursive: true });
+    fs.copyFileSync(path.join(srcAppDir, 'embed.html'), path.join(embedDir, 'index.html'));
 
     // Stamp Service Worker CACHE_NAME with package.json version and inject all code-split dist/*.js chunks into PRECACHE_URLS
     const pkg = require(path.join(rootDir, 'package.json'));

@@ -22,7 +22,10 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
     let reqPath = req.url.split('?')[0];
     if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
-    const filePath = path.join(distWebDir, reqPath.replace(/^\//, ''));
+    let filePath = path.join(distWebDir, reqPath.replace(/^\//, ''));
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(filePath, 'index.html');
+    }
 
     if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         res.writeHead(404, { 'Content-Type': 'text/plain' });
