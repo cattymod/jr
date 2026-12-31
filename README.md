@@ -17,5 +17,6 @@
 Built on the open-source work of:
 - **Original ScratchJr**: [Tufts DevTech Research Group](https://sites.tufts.edu/devtech/), [MIT Lifelong Kindergarten Group](https://www.media.mit.edu/groups/lifelong-kindergarten/overview/), and [Playful Invention Company](http://www.playfulinvention.com/) ([`scratchfoundation/scratchjr`](https://github.com/scratchfoundation/scratchjr)).
 - **Desktop & Community Adaptations**: [`jfo8000/ScratchJr-Desktop`](https://github.com/jfo8000/ScratchJr-Desktop), [`JustSch/ScratchJr-Desktop`](https://github.com/JustSch/ScratchJr-Desktop), [`wangzongjun/ScratchJr`](https://github.com/wangzongjun/ScratchJr), [`patdx/scratchjr`](https://github.com/patdx/scratchjr), and [SQL.js](https://github.com/sql-js/sql.js).
+- **ScratchJr Reborn**: [`richiesamlie/ScratchJr-Desktop-Reborn`](https://github.com/richiesamlie/ScratchJr-Desktop-Reborn)
 
 Scratch and ScratchJr are trademarks of Massachusetts Institute of Technology, which does not sponsor, endorse, or authorize this content. Licensed under the [BSD 3-Clause License](LICENSE).
