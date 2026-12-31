@@ -510,12 +510,6 @@ export default class Palette {
             newb.lift();
             dx += step;
         }
-<<<<<<< HEAD
-        if (Record.available && newb) {
-            Palette.drawRecordSound(newb.div.offsetWidth, newb.div.offsetHeight, dx);
-            dx += betweenblocks!;
-            Palette.drawAddSound(newb.div.offsetWidth, newb.div.offsetHeight, dx);
-=======
         if (list.length < 6) {
             var slotW = newb ? newb.div.offsetWidth : Math.round(76 * bscale);
             var slotH = newb ? newb.div.offsetHeight : Math.round(66 * bscale);
@@ -524,7 +518,6 @@ export default class Palette {
                 dx += step;
             }
             Palette.drawAddSound(slotW, slotH, dx, by);
->>>>>>> 3b1c924 (Release v2.19.0: Pre-reader Rainbow Xylophone (playnote) block)
         }
     }
 

@@ -3,12 +3,6 @@
 All notable changes to **ScratchJr Reborn**. The repo is developed on
 `master`; releases are tagged `vX.Y.Z` and built by CI.
 
-<<<<<<< HEAD
-## [Unreleased]
-
-### Features
-- Added the fullscreen `/embed/` player for read-only ScratchJr projects loaded from a `project_url` pointing to an `.sjr` file.
-=======
 ## [v2.19.0] - 2026-12-31
 
 **Minor Release: Pre-Reader Rainbow Xylophone (`playnote`) Block, Playable Glissando Mini-Xylophone Popover, Polyphonic Web Audio Synth, Green Sound Palette Overflow Fix, and Blocks Guide Bugfix.**
@@ -33,7 +27,6 @@ All notable changes to **ScratchJr Reborn**. The repo is developed on
   - Applied adaptive `fitRatio` spacing across `playnote`, sprite sounds, Record, and Add Sound slots so up to 6 sprite sounds fit cleanly without clipping, and decoupled `#addsoundslot` from `Record.available` so the Sound Library stays accessible on devices without microphone access.
 - **In-App Blocks Guide Missing `Color`/`Fade` Crash & Duplicate IDs (`src/app/inapp/blocks.html`, `src/app/src/entry/inapp.ts`)**:
   - Added the missing `BLOCKS_COLOR` and `BLOCKS_FADE` entries in the Purple Looks table so `inappBlocksGuide()` no longer throws a `TypeError` before populating Sound/Control/End descriptions, removed duplicate `BLOCKS_RANDOM_PAGE` IDs from the Red End table, and added null-safe DOM guards.
->>>>>>> 3b1c924 (Release v2.19.0: Pre-reader Rainbow Xylophone (playnote) block)
 
 ## [v2.18.0] - 2026-12-10
 
